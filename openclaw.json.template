@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.4.5",
+    "lastTouchedAt": "2026-04-06T18:13:46.517Z"
+  },
+  "auth": {
+    "profiles": {
+      "google:default": {
+        "provider": "google",
+        "mode": "api_key"
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+	"workspace":"~/openclaw-workspace",
+	"elevatedDefault":"off",
+      "model": {
+        "primary": "ollama/gemma4:27b"
+      },
+      "models": {
+	"mode": "merge",
+	"providers": {
+	"ollama": {
+        "apiKey": "ollama-local",
+        "baseUrl": "http://localhost:11434",
+        "api": "ollama",
+        "models": [
+          {
+            "id": "ollama/gemma4:27b",
+            "name": "Gemma 4 27B (Local)",
+            "reasoning": false,
+            "contextWindow": 131072,
+            "maxTokens": 8192,
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+          },
+          {
+            "id": "ollama/gemma4:12b",
+            "name": "Gemma 4 12B (Local — lighter hardware)",
+            "reasoning": false,
+            "contextWindow": 131072,
+            "maxTokens": 8192,
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+	         }
+	       ]
+	     }
+	   }
+	},
+    }
+  },
+  "tools": {
+    "profile": "coding",
+    "allow": [
+      "read",
+      "write",
+      "web_search",
+      "web_fetch",
+      "memory_get",
+      "memory_search"
+    ],
+    "deny": [
+      "exec",
+      "process",
+      "cron",
+      "sessions_list",
+      "sessions_history",
+      "sessions_send",
+      "subagents",
+      "session_status",
+      "sessions_yield",
+      "sessions_spawn"
+    ],
+    "web": {
+      "search": {
+        "enabled": true,
+        "provider": "duckduckgo"
+      }
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "session-memory": {
+          "enabled": true
+        },
+        "command-logger": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": {
+        "source": "env",
+        "provider": "default",
+        "id": "OPENCLAW_GATEWAY_TOKEN"
+      }
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "nodes": {
+      "denyCommands": [
+        "canvas.eval",
+        "system.run",
+        "sms.search",
+        "reminders.list",
+        "camera.list"
+      ]
+    }
+  },
+  "plugins": {
+    "entries": {
+      "duckduckgo": {
+        "enabled": true
+      },
+      "google": {
+        "enabled": false
+      }
+    }
+  }
+}

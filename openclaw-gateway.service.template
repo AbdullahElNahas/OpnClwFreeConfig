@@ -1,0 +1,25 @@
+
+[Unit]
+Description=OpenClaw Gateway (v2026.3.23-2)
+After=network.target
+
+[Service]
+EnvironmentFile=/home/%i/.openclaw-secrets.env
+ExecStart=/usr/bin/node /home/%i/.npm-global/lib/node_modules/openclaw/dist/index.js gateway --port 18789
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+TimeoutStartSec=30
+SuccessExitStatus=0 143
+KillMode=control-group
+Environment=HOME=/home/%i
+Environment=TMPDIR=/tmp
+Environment=PATH=/usr/bin:/home/%i/.local/bin:/home/%i/.npm-global/bin:/home/%i/bin
+Environment=OPENCLAW_GATEWAY_PORT=18789
+Environment=OPENCLAW_SYSTEMD_UNIT=openclaw-gateway.service
+Environment=OPENCLAW_SERVICE_MARKER=openclaw
+Environment=OPENCLAW_SERVICE_KIND=gateway
+Environment=OPENCLAW_SERVICE_VERSION=2026.3.23-2
+
+[Install]
+WantedBy=default.target

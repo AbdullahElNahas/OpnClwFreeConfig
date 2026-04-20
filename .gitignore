@@ -1,0 +1,24 @@
+# Personal documents — never commit
+context/
+*.pdf
+*.docx
+*.xlsx
+*.csv
+
+# Memory and session files OpenClaw generates
+memory/
+.openclaw/
+*.jsonl
+sessions.json
+
+# Environment and secret files
+.env
+*.env
+*secrets*
+*token*
+*key*
+
+# OS noise
+.DS_Store
+Thumbs.db
+*~
