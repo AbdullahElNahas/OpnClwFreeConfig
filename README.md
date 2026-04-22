@@ -78,7 +78,7 @@ npm install -g openclaw
 ### 2. Clone this repo
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git ~/openclaw-workspace
+git clone https://github.com/AbdullahElNahas/OpnClwFreeConfig.git ~/openclaw-workspace
 cd ~/openclaw-workspace
 ```
 
